@@ -1174,7 +1174,7 @@ fun DiscordSettings(
                 Surface(
                     onClick = {
                         context.startActivity(
-                            Intent(Intent.ACTION_VIEW, "https://github.com/vivizzz007/vivi-music".toUri())
+                            Intent(Intent.ACTION_VIEW, "https://github.com/irexanon/Music".toUri())
                         )
                     },
                     shape = RoundedCornerShape(

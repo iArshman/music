@@ -597,7 +597,6 @@ class MainActivity : ComponentActivity() {
         val showThankYouDialog by gitHubViewModel.showThankYouDialog.collectAsState()
 
         LaunchedEffect(Unit) {
-            gitHubViewModel.checkStarStatus(this@MainActivity)
         }
 
         val (densityScale) = rememberPreference(DensityScaleKey, defaultValue = 1.0f)
@@ -627,7 +626,7 @@ class MainActivity : ComponentActivity() {
             pureBlack = pureBlack,
             themeColor = themeColor,
         ) {
-            if (isSetupCompleted && lastSeenStarPromptVersion.isNotEmpty() && lastSeenStarPromptVersion != currentVersion && !hasStarredRepo && !isStarred) {
+            if (false && isSetupCompleted && lastSeenStarPromptVersion.isNotEmpty() && lastSeenStarPromptVersion != currentVersion && !hasStarredRepo && !isStarred) {
                 ActionPromptDialog(
                     title = "Support ViviMusic \u2B50",
                     onDismiss = { setLastSeenStarPromptVersion(currentVersion) },

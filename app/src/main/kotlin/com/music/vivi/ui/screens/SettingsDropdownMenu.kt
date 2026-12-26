@@ -66,22 +66,12 @@ fun SettingsDropdownMenu(
     gitHubViewModel: GitHubViewModel = hiltViewModel(),
     accountSettingsViewModel: AccountSettingsViewModel = hiltViewModel(),
 ) {
-    val uriHandler = LocalUriHandler.current
-    val context = LocalContext.current
     
-    var isUpdateAvailable by remember { mutableStateOf(getUpdateAvailableState(context)) }
     val (innerTubeCookie, _) = rememberPreference(InnerTubeCookieKey, "")
     val isLoggedIn = remember(innerTubeCookie) {
         innerTubeCookie.isNotEmpty() && "SAPISID" in parseCookieString(innerTubeCookie)
     }
 
-    val isStarred by gitHubViewModel.isStarred.collectAsState()
-    LaunchedEffect(expanded) {
-        if (expanded) {
-            isUpdateAvailable = getUpdateAvailableState(context)
-            gitHubViewModel.checkStarStatus(context)
-        }
-    }
 
     val (accountEmail, _) = rememberPreference(AccountEmailKey, "")
     val accountName by homeViewModel.accountName.collectAsState()
@@ -105,80 +95,7 @@ fun SettingsDropdownMenu(
             .width(280.dp) // Ensures consistent wide size inspired by Chrome menus
             .background(MaterialTheme.colorScheme.surface),
     ) {
-        // --- 0. Connected Top Actions Row ---
-        ExpressiveConnectedButtonGroup(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            items = listOf(
-                ExpressiveConnectedButtonItem(
-                    onClick = {
-                        gitHubViewModel.toggleStar(context) {
-                            uriHandler.openUri("https://github.com/vivizzz007/vivi-music")
-                        }
-                    },
-                ) {
-                    Icon(
-                        painter = painterResource(if (isStarred) R.drawable.star else R.drawable.star_border),
-                        contentDescription = "Star Repo",
-                        tint = if (isStarred) Color(0xFFFFD700) else LocalContentColor.current,
-                    )
-                },
-                ExpressiveConnectedButtonItem(
-                    onClick = {
-                        onDismissRequest()
-                        onNavigate("settings/update")
-                    },
-                    containerColor = if (isUpdateAvailable) {
-                        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.4f)
-                    } else {
-                        null
-                    },
-                    contentColor = if (isUpdateAvailable) {
-                        MaterialTheme.colorScheme.error
-                    } else {
-                        null
-                    },
-                ) {
-                    Icon(
-                        painter = painterResource(if (isUpdateAvailable) R.drawable.update_alert else R.drawable.system_update_uptodate),
-                        contentDescription = "Update",
-                    )
-                },
-                ExpressiveConnectedButtonItem(
-                    onClick = {
-                        onDismissRequest()
-                        onNavigate("settings/changelog")
-                    },
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.changelog_paper),
-                        contentDescription = "History",
-                    )
-                },
-                ExpressiveConnectedButtonItem(
-                    onClick = {
-                        onDismissRequest()
-                        val targetApkName = if (BuildConfig.FLAVOR.contains("foss", ignoreCase = true)) {
-                            "izzydroid-universal-foss-release.apk"
-                        } else {
-                            "vivi.apk"
-                        }
-                        val shareUrl = "https://github.com/vivizzz007/vivi-music/releases/latest/download/$targetApkName"
-                        val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                            putExtra(Intent.EXTRA_TEXT, shareUrl)
-                            type = "text/plain"
-                        }
-                        context.startActivity(Intent.createChooser(sendIntent, null))
-                    },
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.share_hotspot),
-                        contentDescription = "Share App",
-                    )
-                },
-            ),
-        )
         
-        Spacer(modifier = Modifier.height(4.dp))
 
         // --- Section 1: Account, Sync & Integrations ---
         val section1Count = if (isLoggedIn) 3 else 2
@@ -302,48 +219,17 @@ fun SettingsDropdownMenu(
 
         Spacer(modifier = Modifier.height(6.dp))
 
-        // --- Section 3: Settings & About ---
+        // --- Section 3: Settings ---
         DropdownMenuIconItem(
             title = stringResource(R.string.settings),
             icon = R.drawable.settings,
-            shape = listItemShape(0, 2, 16.dp),
+            shape = listItemShape(0, 1, 16.dp),
             containerColor = itemContainerColor,
             onClick = {
                 onDismissRequest()
                 onNavigate("settings")
             }
         )
-        Surface(
-            shape = listItemShape(1, 2, 16.dp),
-            color = itemContainerColor,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 1.dp)
-        ) {
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        text = stringResource(R.string.about),
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                },
-                leadingIcon = {
-                    Image(
-                        painter = painterResource(id = R.drawable.icon),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(24.dp)
-                            .clip(CircleShape),
-                        contentScale = ContentScale.Crop
-                    )
-                },
-                onClick = {
-                    onDismissRequest()
-                    onNavigate("settings/about")
-                },
-                modifier = Modifier.height(48.dp)
-            )
-        }
     }
 }
 

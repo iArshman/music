@@ -96,17 +96,6 @@ fun SettingsScreen(
         }
     }
 
-    LaunchedEffect(Unit) {
-        if (autoUpdateSetting) {
-            checkForUpdate(
-                context = context,
-                onSuccess = { _, isAvailable, _, _, _, _, _, _ ->
-                    saveUpdateAvailableState(context, isAvailable)
-                },
-                onError = {}
-            )
-        }
-    }
 
     Column(
         Modifier
@@ -238,23 +227,6 @@ fun SettingsScreen(
         ExpressiveSettingGroup(
             itemMinHeight = 64.dp,
             items = buildList {
-                add(
-                    Material3SettingsItem(
-                        icon = painterResource(if (isUpdateAvailable) R.drawable.update_alert else R.drawable.system_update_uptodate),
-                        title = { Text(stringResource(R.string.system_update)) },
-                        description = {
-                            if (isUpdateAvailable) {
-                                Text(
-                                    text = stringResource(R.string.update_available),
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            } else {
-                                Text(stringResource(R.string.app_update_uptodate))
-                            }
-                        },
-                        onClick = { navController.navigate("settings/update") }
-                    )
-                )
                 add(
                     Material3SettingsItem(
                         icon = painterResource(R.drawable.google),

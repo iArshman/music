@@ -838,7 +838,7 @@ fun HomeScreen(
                 if (selectedChip == null) {
                     item(key = "announcement_card") {
                         AnimatedVisibility(
-                            visible = announcement != null,
+                            visible = false,
                             enter = fadeIn() + expandVertically(),
                             exit = fadeOut() + shrinkVertically(),
                         ) {

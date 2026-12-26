@@ -233,7 +233,7 @@ fun SetupWizardScreen(
                     val url = URL("https://raw.githubusercontent.com/vivizzz007/vivi-music/main/docs/privacy/PRIVACY.md")
                     val fetched = url.openStream().bufferedReader().use { it.readText() }
                     if (fetched.isNotBlank()) {
-                        privacyText = fetched
+                        privacyText = fetched.replace("ViviMusic", "Music", ignoreCase = true).replace("https://github.com/vivizzz007/vivi-music/blob/main/LICENSE", "https://www.gnu.org/licenses/gpl-3.0.html")
                         loadPrivacyFailed = false
                     }
                 } catch (_: Exception) {
@@ -372,10 +372,9 @@ fun SetupWizardScreen(
             )
 
         val targetProgress = when (currentStep) {
-            1 -> 0.25f
-            2 -> 0.50f
-            3 -> 0.75f
-            4 -> 1.0f
+            1 -> 0.33f
+            2 -> 0.67f
+            3 -> 1.0f
             else -> 0f
         }
         val animatedProgress by animateFloatAsState(
@@ -573,24 +572,6 @@ fun SetupWizardScreen(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
-                                    Surface(
-                                        shape = RoundedCornerShape(
-                                            topStart = 4.dp,
-                                            bottomStart = 4.dp,
-                                            topEnd = 20.dp,
-                                            bottomEnd = 20.dp
-                                        ),
-                                        color = MaterialTheme.colorScheme.primaryContainer
-                                    ) {
-                                        Text(
-                                            text = "By Vividh P Ashokan",
-                                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                                            fontSize = 12.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            fontFamily = GoogleSansFlex,
-                                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                                        )
-                                    }
                                 }
 
                                 Spacer(Modifier.height(24.dp))
@@ -779,49 +760,6 @@ fun SetupWizardScreen(
                                             )
                                         )
                                     }
-                                    add(
-                                        Material3SettingsItem(
-                                            icon = painterResource(R.drawable.update),
-                                            title = {
-                                                Text(
-                                                    text = stringResource(R.string.auto_update_check),
-                                                    fontWeight = FontWeight.SemiBold
-                                                )
-                                            },
-                                            description = {
-                                                Text(text = stringResource(R.string.setting_auto_update_desc))
-                                            },
-                                            trailingContent = {
-                                                Switch(
-                                                    checked = autoUpdateEnabled,
-                                                    onCheckedChange = { enabled ->
-                                                        autoUpdateEnabled = enabled
-                                                        saveAutoUpdateCheckSetting(context, enabled)
-                                                        if (!enabled) {
-                                                            saveUpdateAvailableState(context, false)
-                                                        }
-                                                    },
-                                                    thumbContent = {
-                                                        Icon(
-                                                            painter = painterResource(
-                                                                if (autoUpdateEnabled) R.drawable.check else R.drawable.close
-                                                            ),
-                                                            contentDescription = null,
-                                                            modifier = Modifier.size(SwitchDefaults.IconSize)
-                                                        )
-                                                    }
-                                                )
-                                            },
-                                            onClick = {
-                                                val enabled = !autoUpdateEnabled
-                                                autoUpdateEnabled = enabled
-                                                saveAutoUpdateCheckSetting(context, enabled)
-                                                if (!enabled) {
-                                                    saveUpdateAvailableState(context, false)
-                                                }
-                                            }
-                                        )
-                                    )
                                 }
                             )
 
@@ -1194,152 +1132,6 @@ fun SetupWizardScreen(
                     }
             }
             3 -> {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 24.dp)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
-                            .verticalScroll(rememberScrollState()),
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
-                        ) {
-                            Spacer(Modifier.height(24.dp))
-
-                            Text(
-                                text = stringResource(R.string.setup_community_title),
-                                fontSize = 36.sp,
-                                fontWeight = FontWeight.Bold,
-                                fontFamily = GoogleSansFlex,
-                                color = MaterialTheme.colorScheme.onBackground
-                            )
-
-                            Text(
-                                text = stringResource(R.string.setup_community_desc),
-                                fontSize = 15.sp,
-                                lineHeight = 22.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-
-                            Spacer(Modifier.height(8.dp))
-
-                            ExpressiveSettingGroup(
-                                items = listOf(
-                                    Material3SettingsItem(
-                                        icon = painterResource(R.drawable.github),
-                                        title = {
-                                            Text(
-                                                text = stringResource(R.string.github_repository),
-                                                fontWeight = FontWeight.Bold,
-                                                fontFamily = GoogleSansFlex
-                                            )
-                                        },
-                                        description = {
-                                            Text(
-                                                text = stringResource(R.string.view_source_code),
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        },
-                                        onClick = {
-                                            uriHandler.safeOpenUri(context, "https://github.com/vivizzz007/vivi-music")
-                                        },
-                                        isExternalLink = true
-                                    ),
-                                    Material3SettingsItem(
-                                        icon = painterResource(R.drawable.telegram),
-                                        title = {
-                                            Text(
-                                                text = stringResource(R.string.telegram_channel),
-                                                fontWeight = FontWeight.Bold,
-                                                fontFamily = GoogleSansFlex
-                                            )
-                                        },
-                                        description = {
-                                            Text(
-                                                text = stringResource(R.string.setup_community_telegram_desc),
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        },
-                                        onClick = {
-                                            uriHandler.safeOpenUri(context, "https://t.me/vivimusicapp")
-                                        },
-                                        isExternalLink = true
-                                    ),
-                                    Material3SettingsItem(
-                                        icon = painterResource(R.drawable.web_link),
-                                        title = {
-                                            Text(
-                                                text = stringResource(R.string.website),
-                                                fontWeight = FontWeight.Bold,
-                                                fontFamily = GoogleSansFlex
-                                            )
-                                        },
-                                        description = {
-                                            Text(
-                                                text = stringResource(R.string.setup_community_website_desc),
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        },
-                                        onClick = {
-                                            uriHandler.safeOpenUri(context, "https://vivimusic.mkmdevilmi.workers.dev/")
-                                        },
-                                        isExternalLink = true
-                                    )
-                                )
-                            )
-
-                            Spacer(Modifier.height(24.dp))
-                        }
-
-                        Column(modifier = Modifier.fillMaxWidth()) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                FilledTonalButton(
-                                    onClick = { currentStep = 4 },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .height(56.dp),
-                                    shapes = ButtonDefaults.shapes(
-                                        shape = RoundedCornerShape(28.dp),
-                                        pressedShape = RoundedCornerShape(16.dp)
-                                    ),
-                                    contentPadding = PaddingValues(horizontal = 24.dp)
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.continue_action),
-                                        fontSize = 16.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        fontFamily = GoogleSansFlex,
-                                        maxLines = 1
-                                    )
-                                }
-                                Button(
-                                    onClick = { currentStep = 4 },
-                                    modifier = Modifier.size(56.dp),
-                                    shapes = ButtonDefaults.shapes(
-                                        shape = RoundedCornerShape(20.dp),
-                                        pressedShape = RoundedCornerShape(14.dp)
-                                    ),
-                                    contentPadding = PaddingValues(0.dp)
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.arrow_forward),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.height(24.dp))
-                        }
-                    }
-                }
-            4 -> {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()

@@ -24,14 +24,8 @@ internal data class SettingSearchItem(
 
 internal val settingsSearchItems: List<SettingSearchItem> = listOf(
     // Update & Account
-    SettingSearchItem(R.string.system_update, null, "settings/update", R.drawable.system_update_uptodate),
     SettingSearchItem(R.string.repair_mode_title, R.string.system_update, "settings/repair", R.drawable.system_update_uptodate),
     SettingSearchItem(R.string.update_preferences_title, R.string.system_update, "settings/update/preferences", R.drawable.system_update_uptodate),
-    SettingSearchItem(R.string.auto_update_check, R.string.update_preferences_title, "settings/update/preferences", R.drawable.system_update_uptodate),
-    SettingSearchItem(R.string.beta_updates, R.string.update_preferences_title, "settings/update/preferences", R.drawable.system_update_uptodate),
-    SettingSearchItem(R.string.notification_settings, R.string.system_update, "settings/update/notification_permission", R.drawable.system_update_uptodate),
-    SettingSearchItem(R.string.clear_downloaded_updates, R.string.system_update, "settings/update", R.drawable.system_update_uptodate),
-    SettingSearchItem(R.string.changelog, R.string.system_update, "settings/changelog", R.drawable.system_update_uptodate),
 
     SettingSearchItem(R.string.account, null, "settings/account", R.drawable.google),
     SettingSearchItem(R.string.more_content, R.string.account, "settings/account", R.drawable.google),
@@ -248,12 +242,7 @@ internal val settingsSearchItems: List<SettingSearchItem> = listOf(
     SettingSearchItem(R.string.import_csv, R.string.backup_restore, "settings/backup_restore", R.drawable.restore),
 
     SettingSearchItem(R.string.about, null, "settings/about", R.drawable.info),
-    SettingSearchItem(R.string.support, R.string.about, "settings/about", R.drawable.info, "donate paypal upi kofi ko-fi"),
-    SettingSearchItem(R.string.website, R.string.about, "settings/about", R.drawable.info),
-    SettingSearchItem(R.string.telegram_channel, R.string.about, "settings/about", R.drawable.info),
     SettingSearchItem(R.string.installed_date_title, R.string.about, "settings/about", R.drawable.info),
     SettingSearchItem(R.string.version_code, R.string.about, "settings/about", R.drawable.info),
     SettingSearchItem(R.string.relaunch_setup_wizard, R.string.about, "settings/about", R.drawable.info),
-    SettingSearchItem(R.string.license, R.string.about, "settings/about", R.drawable.info),
-    SettingSearchItem(R.string.github_stars, R.string.about, "settings/about", R.drawable.info),
 )
